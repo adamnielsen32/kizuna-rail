@@ -406,14 +406,63 @@ article.confirmation-page {
 }
 
 @media print {
-    article.confirmation-page {
-        .confirmation-actions {
-            display: none;
-        }
+    body {
+        background: white;
+        color: #000;
+    }
 
-        .confirmation-header {
-            background-color: white;
-            border: 2px solid var(--clr-primary);
-        }
+    header,
+    footer,
+    .confirmation-actions,
+    .btn,
+    .btn-primary,
+    .btn-secondary,
+    .site-footer,
+    .main-navigation,
+    .page-footer,
+    .footer,
+    .header {
+        display: none !important;
+    }
+
+    article.confirmation-page {
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        border: none;
+    }
+
+    .confirmation-content {
+        width: 100%;
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+    }
+
+    .confirmation-header,
+    .confirmation-content {
+        background: transparent;
+        color: #000;
+    }
+
+    .booking-details,
+    .passengers-info,
+    .next-steps,
+    .important-info {
+        page-break-inside: avoid;
+    }
+
+    .details-grid,
+    .passengers-list,
+    .steps-list {
+        display: block;
+    }
+
+    .detail-card,
+    .passenger-info-card,
+    .step-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        page-break-after: auto;
     }
 }

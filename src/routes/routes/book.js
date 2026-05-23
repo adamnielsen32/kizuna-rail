@@ -1,11 +1,16 @@
-import { createConfirmation, getScheduleById, getTicketOptionsForRoute } from '../models/model.js';
+import { createConfirmation, getScheduleById, getTicketOptionsForRoute } from '../../models/model.js';
 
 const bookingPage = async (req, res) => {
     const { scheduleId } = req.params;
 
     const schedule = await getScheduleById(scheduleId);
+    if (!schedule) {
+        const err = new Error('Schedule not found');
+        err.status = 404;
+        throw err;
+    }
 
-    const ticketOptions = await getTicketOptionsForRoute(schedule.routeId, scheduleId);
+    const ticketOptions = await getTicketOptionsForRoute(schedule.routeId);
 
     res.render('routes/book', {
         title: 'Book Trip',

@@ -26,4 +26,18 @@ const yenToUsd = (yen) => {
     return yen * exchangeRate;
 };
 
-export { generateConfirmationCode, kmToMiles, yenToUsd };
+const monthNumberToShortName = (month) => {
+    const shortMonths = [
+        'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+    ];
+
+    if (typeof month !== 'number' && typeof month !== 'string') {
+        return '';
+    }
+
+    const monthIndex = Number(month) - 1;
+    return shortMonths[monthIndex] || '';
+};
+
+export { generateConfirmationCode, kmToMiles, yenToUsd, monthNumberToShortName };

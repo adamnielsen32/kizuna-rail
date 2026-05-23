@@ -9,14 +9,14 @@ const router = Router();
 // List all routes
 router.get('/', listRoutesPage);
 
-// Route details page
-router.get('/:routeId', routeDetailsPage);
-
-// Book ticket
+// Book ticket (specific routes first to avoid :routeId catching them)
 router.get('/booking/:scheduleId', bookingPage);
 router.post('/book', processBookingRequest);
 
 // Booking confirmation page
 router.get('/confirmation/:confirmationId', confirmationPage);
+
+// Route details page (catch-all for individual route ids)
+router.get('/:routeId', routeDetailsPage);
 
 export default router;
