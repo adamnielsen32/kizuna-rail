@@ -1,3 +1,26 @@
+.filters-container, #filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+    align-items: center;
+    justify-items: center;
+    margin-bottom: var(--space-lg);
+}
+
+#filters .filter-control {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    max-width: 28rem;
+    gap: var(--space-xs);
+}
+
+#filters label {
+    font-weight: 600;
+}
+
 .routes-grid {
     display: flex;
     flex-direction: column;
